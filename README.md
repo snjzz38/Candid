@@ -54,7 +54,17 @@ lib/
 ## Status
 
 Project scaffold: app shell, theming (light/dark, Material 3), routing, dependency wiring,
-and a home screen listing the tools. Individual feature modules are not yet implemented.
+and a home screen listing the tools. **Builds and runs on Android** (verified as a debug
+APK on device). Individual feature modules are not yet implemented.
+
+The Android build pins a specific Gradle toolchain (AGP 8.9.1 / Gradle 8.11.1 /
+Kotlin 2.3.20) because the default `flutter create` versions were too new for the plugins.
+See [`CLAUDE.md`](CLAUDE.md) for the full rationale — do not upgrade these blindly.
+
+Known caveats:
+- **`file_picker` removed** from dependencies (pub resolved an ancient 3.0.4 that breaks the
+  build); re-add a modern version when implementing file import (FR-001).
+- **AdMob uses Google's test app ID** in the Android manifest; swap for the real ID before release.
 
 Pending platform configuration (needed before the corresponding features run):
 - Firebase (`google-services.json` / `GoogleService-Info.plist`) — analytics & crashlytics

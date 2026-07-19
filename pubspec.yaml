@@ -38,7 +38,9 @@ dependencies:
   go_router: ^17.3.0
   image_picker: ^1.2.3
   photo_manager: ^3.10.0
-  file_picker: ^3.0.4
+  # file_picker temporarily removed: pub resolved it to an ancient 3.0.4 that
+  # lacks an Android namespace and breaks AGP 8 builds. Re-add a modern version
+  # (^8+) when implementing file import (FR-001).
   flutter_image_compress: ^2.5.0
   image: ^4.9.1
   image_cropper: ^12.2.1
