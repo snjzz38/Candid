@@ -61,6 +61,14 @@ transitive gems (ffi/zeitwerk/i18n) needing Ruby 3. Reaching CocoaPods 1.16+ req
 installing a modern Ruby first. The iOS AdMob app ID and Firebase plist are not yet
 configured (see caveats below).
 
+The native pods are now integrated (`pod install` has been run): `ios/Runner.xcworkspace`
+references `Pods/Pods.xcodeproj`, and the pubspec's plugins (Firebase, `google_mobile_ads`,
+`image_cropper`→TOCropViewController, SDWebImage, etc.) resolve as both CocoaPods and SwiftPM
+packages — the SwiftPM version pins live in the two committed `Package.resolved` files. Open
+`Runner.xcworkspace` (not `Runner.xcodeproj`) in Xcode. `ios/Podfile` pins **`platform :ios,
+'15.0'`** (raised from Flutter's default 13.0) because Firebase 12.x and Google Mobile Ads 13.x
+require an iOS 15 deployment target. `ios/Podfile.lock` and `ios/Pods/` are gitignored.
+
 ## Known scaffold caveats
 
 - **`file_picker` is intentionally absent** from `pubspec.yaml`: pub resolved it to an

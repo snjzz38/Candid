@@ -126,3 +126,6 @@ app.*.symbols
 
 # Apps should commit their lockfile (overrides the *.lock rule above)
 !pubspec.lock
+
+# macOS Finder metadata
+.DS_Store
